@@ -4,10 +4,6 @@
     "app": {
       "root": ".",
       "framework": "vite"
-    },
-    "mcp": {
-      "root": "packages/mcp",
-      "runtime": "node"
     }
   },
   "rewrites": [
