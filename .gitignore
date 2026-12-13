@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.DS_Store
+*.log
+*.tgz
+*.mcpb
+server.json
+.github
+.idea
+docs

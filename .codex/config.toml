@@ -1,0 +1,3 @@
+[mcp_servers.kandle]
+command = "node"
+args = ["/Users/x/WebstormProjects/kandle/packages/mcp/bin/kandle-mcp.js"]

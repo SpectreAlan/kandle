@@ -1,0 +1,1036 @@
+:root {
+  --bg: #0f1115;
+  --panel: #151920;
+  --panel-2: #1b2028;
+  --border: #252b34;
+  --text: #d8dce2;
+  --muted: #8a929e;
+  --hover: #20262f;
+  --accent: #2f80ed;
+  --accent-soft: rgba(47, 128, 237, 0.16);
+  --up: #22ab94;
+  --down: #f23645;
+  --warn: #e3a008;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --radius: 8px;
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --panel: #f7f8fa;
+  --panel-2: #eef0f3;
+  --border: #e1e4e9;
+  --text: #1c2128;
+  --muted: #69717c;
+  --hover: #eceef2;
+  --accent-soft: rgba(47, 128, 237, 0.12);
+  --shadow: 0 12px 40px rgba(20, 30, 50, 0.16);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  padding-right: 6px;
+  user-select: none;
+}
+
+.symbol-btn,
+.tb-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.symbol-btn:hover,
+.tb-btn:hover {
+  background: var(--hover);
+}
+
+.symbol-btn {
+  min-width: 0;
+}
+
+.symbol-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 650;
+}
+
+.symbol-source {
+  font-size: 12px;
+}
+
+.symbol-icon {
+  display: flex;
+  color: var(--muted);
+}
+
+.seg {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.timeframes {
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.seg-btn {
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.seg-btn.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.seg-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--muted);
+}
+
+.tf-select {
+  display: none;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--accent);
+  font: 600 13px var(--font);
+  flex-shrink: 0;
+}
+
+/* Set by src/ui/topbarFit.ts when the bar is short of room. */
+
+.topbar.tb-icons .tb-label,
+.topbar.tb-icons .symbol-source,
+.topbar.tb-tf-compact .timeframes,
+.topbar .tb-in-menu,
+.topbar .tb-more[hidden] {
+  display: none;
+}
+
+.topbar.tb-tf-compact .tf-select {
+  display: block;
+}
+
+/* While measuring, nothing shrinks, so every item shows its full width. */
+.topbar.tb-measure > *,
+.topbar.tb-measure .popover-wrap > * {
+  flex-shrink: 0;
+}
+
+.topbar.tb-measure .spacer,
+.topbar.tb-measure .tb-more {
+  display: none;
+}
+
+/* Groups and popover menus (fixed to the window) let their buttons sit in the bar directly,
+   so a button moved to the More menu leaves no gap behind. */
+.topbar .feature-group,
+.topbar .popover-wrap {
+  display: contents;
+}
+
+.popover.tb-menu {
+  position: fixed;
+  min-width: 210px;
+  padding: 6px;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.tb-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tb-menu-item:hover {
+  background: var(--hover);
+}
+
+.tb-menu-item.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tb-menu-item > :first-child {
+  display: flex;
+  color: inherit;
+}
+
+.tb-menu-item .tb-label {
+  flex: 1;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.price-last {
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 0.4s;
+}
+
+.price-last.tick-up {
+  color: var(--up);
+}
+
+.price-last.tick-down {
+  color: var(--down);
+}
+
+.price-change.up {
+  color: var(--up);
+}
+
+.price-change.down {
+  color: var(--down);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.status-live .dot {
+  background: var(--up);
+  box-shadow: 0 0 0 3px rgba(34, 171, 148, 0.18);
+}
+
+.status-reconnecting .dot,
+.status-connecting .dot {
+  background: var(--warn);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.icon-btn.tiny {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------------------------------------------------------------- workspace */
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.drawbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 46px;
+  padding: 6px 0;
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  overflow-y: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.tool-btn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.tool-btn.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tool-sep {
+  width: 24px;
+  height: 1px;
+  margin: 6px 0;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.chart-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.chart {
+  position: absolute;
+  inset: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.loading[hidden] {
+  display: none;
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------- modals */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 16px 16px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: 78vh;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.modal-small {
+  width: min(420px, 100%);
+}
+
+.modal-indicators {
+  width: min(860px, 100%);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 16px 16px;
+  gap: 10px;
+  overflow: auto;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.btn:hover {
+  background: var(--hover);
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #2a72d4;
+}
+
+/* Shown instead of the app inside a frame (src/main.ts). */
+.framed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.framed p {
+  max-width: 420px;
+  margin: 0;
+}
+
+.framed-title {
+  font-size: 15px;
+}
+
+.framed .btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.btn-ghost {
+  border-style: dashed;
+  background: transparent;
+}
+
+.btn.small {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  align-self: flex-end;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.search-row:focus-within {
+  border-color: var(--accent);
+}
+
+.search-icon {
+  display: flex;
+  color: var(--muted);
+}
+
+.search-input {
+  flex: 1;
+  text-transform: uppercase;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: 15px var(--font);
+}
+
+.search-sources {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  max-height: 50vh;
+  margin: 0 -6px;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.result.active {
+  background: var(--accent-soft);
+}
+
+.result-symbol {
+  font-weight: 600;
+  font-family: var(--mono);
+}
+
+.result-status {
+  color: var(--muted);
+  min-height: 1em;
+}
+
+.result-status:empty {
+  display: none;
+}
+
+.text-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px var(--font);
+  resize: vertical;
+}
+
+.text-input:focus {
+  outline: 0;
+  border-color: var(--accent);
+}
+
+/* indicators */
+
+.ind-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  min-height: 0;
+}
+
+.ind-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.col-title {
+  margin: 0;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.catalog,
+.active-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 56vh;
+  overflow-y: auto;
+}
+
+.catalog-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.catalog-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+}
+
+.catalog-item {
+  display: grid;
+  grid-template-columns: 86px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+}
+
+.catalog-item:hover {
+  background: var(--hover);
+}
+
+.catalog-name {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.catalog-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catalog-add {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0;
+}
+
+.catalog-item:hover .catalog-add {
+  opacity: 1;
+}
+
+.active-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.active-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.active-head .muted {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill {
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.param-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.param {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.param-label {
+  font-size: 11px;
+}
+
+.param-row {
+  display: flex;
+  align-items: center;
+}
+
+.param-input {
+  width: 74px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: 13px var(--mono);
+}
+
+.param-input:focus {
+  outline: 0;
+  border-color: var(--accent);
+}
+
+.empty {
+  padding: 16px 0;
+}
+
+/* shortcuts */
+
+.shortcuts {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.shortcuts td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.shortcuts tr:last-child td {
+  border-bottom: 0;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--bg);
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+
+/* toasts */
+
+.toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(420px, calc(100vw - 32px));
+}
+
+.toast {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.toast-error {
+  border-color: var(--down);
+}
+
+/* A newer build is deployed (src/update.ts). */
+.update-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+}
+
+.ub-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ub-text {
+  flex: 1;
+}
+
+.ub-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ub-end {
+  justify-content: flex-end;
+  padding-bottom: 2px;
+}
+
+.ub-lost {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- responsive */
+
+@media (max-width: 900px) {
+  .brand-name,
+  .status-label {
+    display: none;
+  }
+  .topbar {
+    gap: 6px;
+    padding: 0 6px;
+  }
+  .seg-btn {
+    padding: 0 7px;
+  }
+  .ind-grid {
+    grid-template-columns: 1fr;
+  }
+  .catalog {
+    max-height: 30vh;
+  }
+  .active-list {
+    max-height: none;
+  }
+}
+
+/* Phones: the price and its change sit on two lines. */
+@media (max-width: 640px) {
+  .price {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    line-height: 1.2;
+  }
+  .price-last {
+    font-size: 13px;
+  }
+  .price-change {
+    font-size: 11px;
+  }
+}
+
+/* Phones: dialogs use the full height, and inputs stay at 16px so iOS does not zoom in on focus. */
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 12px 8px;
+  }
+  .modal {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  input,
+  select,
+  textarea,
+  .search-input,
+  .text-input,
+  .param-input,
+  .sp-editor .cm-editor {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    display: none;
+  }
+  .topbar {
+    gap: 4px;
+    padding: 0 8px;
+  }
+  .symbol-btn {
+    padding: 0 8px;
+  }
+}
+
+/* Touch screens and phones: buttons at least 40px tall. Prefixed to win over the component stylesheets. */
+@media (pointer: coarse), (max-width: 640px) {
+  .topbar {
+    height: 52px;
+  }
+  .topbar .symbol-btn,
+  .topbar .tb-btn,
+  .topbar .cs-btn,
+  .topbar .tf-select {
+    height: 40px;
+  }
+  .topbar .tb-btn,
+  .topbar .cs-btn {
+    min-width: 40px;
+    justify-content: center;
+  }
+  .wl-panel .wl-head {
+    height: 46px;
+  }
+  .icon-btn,
+  .icon-btn.tiny {
+    width: 40px;
+    height: 40px;
+  }
+  .seg-btn {
+    height: 34px;
+  }
+  .drawbar {
+    width: 48px;
+  }
+  .tool-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .cs-item,
+  .result {
+    min-height: 40px;
+  }
+}
+
+.search-input::placeholder {
+  text-transform: none;
+}
+
+.modal-indicators .search-input {
+  text-transform: none;
+}

@@ -1,0 +1,559 @@
+/* Styles for the agent bridge, alerts, bar replay and multi-chart layouts (src/features). */
+
+.feature-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tb-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------------------------------------------------------------- popover */
+
+.popover-wrap {
+  position: relative;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 210px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.popover[hidden] {
+  display: none;
+}
+
+.popover-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.popover.lay-menu {
+  position: fixed;
+}
+
+.lay-choices {
+  align-self: flex-start;
+}
+
+.lay-choice {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.lay-sync {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- multi-chart grid */
+
+.chart-grid {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  gap: 1px;
+  background: var(--border);
+}
+
+.chart-grid > .chart-wrap,
+.chart-grid > .mc-pane {
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.mc-pane {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* The pane the watchlist loads into, outlined when more than one chart is showing. */
+.chart-grid > .mc-focused::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border: 1px solid var(--accent);
+  pointer-events: none;
+}
+
+.mc-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.mc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mc-symbol {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.mc-symbol:hover {
+  background: var(--hover);
+}
+
+.mc-source {
+  font-size: 11px;
+}
+
+.mc-select {
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.mc-ind {
+  max-width: 110px;
+}
+
+.mc-chips {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 2px 0 7px;
+  border-radius: 11px;
+  background: var(--panel-2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.mc-chip-x {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.mc-chip-x:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.mc-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- bar replay */
+
+.replay-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.replay-bar[hidden],
+.replay-hint[hidden] {
+  display: none;
+}
+
+.rp-title {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.rp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+}
+
+.rp-btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.rp-exit {
+  color: var(--muted);
+}
+
+.rp-speed {
+  height: 28px;
+  margin: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.rp-label {
+  margin: 0 6px;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+
+.replay-hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+.replay-picking .chart {
+  cursor: crosshair;
+}
+
+/* ---------------------------------------------------------------- alerts */
+
+.al-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.al-badge[hidden] {
+  display: none;
+}
+
+.al-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.al-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.al-row[hidden] {
+  display: none;
+}
+
+.al-label {
+  color: var(--muted);
+}
+
+.al-input {
+  height: 32px;
+  padding: 0 8px;
+  resize: none;
+}
+
+.al-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.al-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.al-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.al-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.al-triggered .al-desc,
+.al-paused .al-desc {
+  color: var(--muted);
+}
+
+.al-active {
+  border-left: 3px solid var(--up);
+}
+
+/* ---------------------------------------------------------------- agent bridge */
+
+.agent-btn {
+  position: relative;
+}
+
+.agent-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.agent-dot.agent-connected {
+  background: var(--up);
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(34, 171, 148, 0.2);
+}
+
+.agent-dot.agent-connecting,
+.agent-dot.agent-waiting,
+.agent-dot.agent-locked {
+  background: var(--warn);
+  opacity: 1;
+}
+
+.agent-dot.agent-bad_token,
+.agent-dot.agent-protocol,
+.agent-dot.agent-replaced {
+  background: var(--down);
+  opacity: 1;
+}
+
+.agent-intro {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.agent-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.agent-toggle {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agent-label {
+  width: 90px;
+  color: var(--muted);
+}
+
+.agent-code {
+  flex: 1;
+  height: 32px;
+  font: 14px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  resize: none;
+}
+
+.agent-port {
+  width: 100px;
+  height: 32px;
+}
+
+.agent-status {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+
+.agent-help {
+  margin: 4px 0 12px;
+}
+
+.agent-help summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.agent-help p {
+  margin: 8px 0;
+}
+
+.agent-cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.agent-cmd code {
+  flex: 1;
+  min-width: 0;
+  font: 12px var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.agent-activity {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 12px var(--mono);
+}
+
+.agent-activity li {
+  padding: 3px 0;
+}
+
+.agent-failed {
+  color: var(--down);
+}
+
+@media (max-width: 640px) {
+  .mc-ind,
+  .mc-chips,
+  .mc-source {
+    display: none;
+  }
+  /* Four charts leave each header too narrow for its controls; let it scroll sideways. */
+  .mc-head {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* Portrait phones: two charts one above the other. !important beats the inline grid from LayoutManager. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .chart-grid.n2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Phones: the replay buttons on one row and the date under them. Centered with auto margins,
+   since left: 50% would leave the bar only half the chart's width to wrap in. */
+@media (max-width: 640px) {
+  .replay-bar,
+  .replay-hint {
+    left: 8px;
+    right: 8px;
+    width: fit-content;
+    margin: 0 auto;
+    transform: none;
+  }
+  .replay-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 4px 6px;
+    white-space: normal;
+  }
+  .replay-hint {
+    text-align: center;
+  }
+  .rp-title {
+    display: none;
+  }
+  .rp-label {
+    order: 1;
+    flex-basis: 100%;
+    margin: 0 0 2px;
+    text-align: center;
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .lay-sync {
+    min-height: 40px;
+  }
+  .rp-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .rp-speed {
+    height: 36px;
+  }
+}
+
+.al-note {
+  margin: 0;
+}

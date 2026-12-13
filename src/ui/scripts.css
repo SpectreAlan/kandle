@@ -1,0 +1,68 @@
+/* Script rows in the indicator dialog. */
+
+.script-error {
+  margin: 4px 0 6px;
+  color: var(--down);
+  font-family: var(--mono);
+  word-break: break-word;
+}
+
+.param-check {
+  width: 16px;
+  height: 16px;
+  margin: 6px 0;
+  accent-color: var(--accent);
+}
+
+.param-color {
+  width: 44px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+select.param-input {
+  width: auto;
+  min-width: 80px;
+}
+
+.tb-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.strategy-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.strategy-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.strategy-settings-head .param-label {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.strategy-settings .param-row {
+  gap: 4px;
+}
+
+.strategy-settings .param-input[type='number'] {
+  width: 96px;
+}
+
+.param-changed .param-label {
+  color: var(--accent);
+}
